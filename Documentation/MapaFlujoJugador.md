@@ -44,7 +44,7 @@ La partida dura **3 minutos** y la meta es **100 puntos**. La dificultad sube de
 |---|---|
 | 0:00 | Aviso flotante **"Pasea para ubicarte del mapa"**: lista de las 5 zonas, que se marcan al visitarlas |
 | 0:05 | Llega el primer pedido |
-| 0:00 → 3:00 | Los pedidos pasan de **uno cada 20 s a uno cada 12 s**, con hasta **20 % menos de tiempo** al final (máximo 5 a la vez) |
+| 0:00 → 3:00 | Los pedidos pasan de **uno cada 30 s a uno cada 20 s**, con hasta **20 % menos de tiempo** al final (máximo 3 a la vez) |
 | 0:45 | Primer **sabotaje** del impostor; los siguientes llegan cada **55 s → 30 s** (±20 % al azar) |
 | 2:00 | Aviso **"¡HORA PUNTA!"** (2/3 de la partida) |
 | Pedido con ≤ 10 s | Aviso **"¡Apresúrate!"** con la mesa que se impacienta |

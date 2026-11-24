@@ -7,16 +7,17 @@ public class OrderSystem : MonoBehaviour
     public static OrderSystem Instance { get; private set; }
 
     [Header("Order Settings")]
-    public float orderInterval = 20f;
+    public float orderInterval = 30f;
     [Tooltip("Tiempo por pedido si la receta no define el suyo")]
     public float orderTimeLimit = 45f;
     [Tooltip("Segundos hasta el primer pedido al empezar la partida")]
     public float firstOrderDelay = 5f;
-    public int maxOrders = 5;
+    [Tooltip("Cantidad máxima de pedidos pendientes al mismo tiempo")]
+    public int maxOrders = 3;
 
     [Header("Dificultad progresiva")]
     [Tooltip("Segundos entre pedidos al final de la partida (al inicio se usa orderInterval)")]
-    public float finalOrderInterval = 12f;
+    public float finalOrderInterval = 20f;
     [Tooltip("Multiplicador del tiempo de cada pedido al final de la partida (1 = sin cambio)")]
     public float finalTimeMultiplier = 0.8f;
     [Tooltip("Fraccion de la partida en la que empieza la hora punta (avisa al jugador)")]
@@ -129,7 +130,7 @@ public class OrderSystem : MonoBehaviour
 
     private void GenerateNewOrder()
     {
-        if (availableRecipes.Length == 0) return;
+        if (!PlayerController.GameplayActive || activeOrders.Count >= maxOrders || availableRecipes.Length == 0) return;
 
         RecipeData recipe = availableRecipes[Random.Range(0, availableRecipes.Length)];
         // Alterna pedidos VIP desde el primero para ofrecer dos oportunidades temprano.

@@ -290527,11 +290527,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 388aa4341c810fd479b882ac3f772f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrderSystem
-  orderInterval: 20
+  orderInterval: 30
   orderTimeLimit: 45
   firstOrderDelay: 5
-  maxOrders: 5
-  finalOrderInterval: 12
+  maxOrders: 3
+  finalOrderInterval: 20
   finalTimeMultiplier: 0.8
   rushHourAt: 0.66
   expiredPenalty: 10

@@ -340,10 +340,12 @@ public class SceneBuilder : EditorWindow
 
         GameObject os = new GameObject("OrderSystem");
         os.transform.position = Vector3.zero;
-        // Un pedido cada 20 s (antes 10: para una persona llegaban demasiados), el primero a los 5 s.
+        // Carga reducida: máximo tres pedidos, cada 30 -> 20 s; el primero a los 5 s.
         // El tiempo de cada pedido lo define su receta (BuildRecipes); -10 puntos si vence.
         OrderSystem orders = os.AddComponent<OrderSystem>();
-        orders.orderInterval = 20f;
+        orders.orderInterval = 30f;
+        orders.finalOrderInterval = 20f;
+        orders.maxOrders = 3;
         orders.firstOrderDelay = 5f;
         orders.orderTimeLimit = 45f;
         orders.expiredPenalty = 10;
