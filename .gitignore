@@ -12,6 +12,10 @@
 
 # Recordings
 /[Rr]ecordings/
+/Exports/Animaciones_360/
+/Exports/Animaciones_360.zip
+/Exports/Animaciones_Fondo_Blanco/
+/Exports/Animaciones_Fondo_Blanco.zip
 
 # Asset meta data
 *.pidb.meta
