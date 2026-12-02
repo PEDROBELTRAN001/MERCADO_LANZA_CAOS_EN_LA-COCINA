@@ -50,6 +50,8 @@ public class MarketPedestrian : Interactable
     private float wait, speechTimer, speechRemaining;
     private string speech;
     private GUIStyle bubbleStyle;
+    public bool CustomerControlled { get; set; }
+    private MarketReaction reaction;
 
     public void Initialize(MarketLife owner, MarketNavigation nav, int index)
     {
@@ -64,6 +66,7 @@ public class MarketPedestrian : Interactable
         var collider = gameObject.AddComponent<CapsuleCollider>();
         collider.center = pet ? Vector3.up * .5f : Vector3.up; collider.height = pet ? 1f : 2f;
         collider.radius = pet ? .5f : .38f; collider.isTrigger = true;
+        var physicsBody=gameObject.AddComponent<Rigidbody>();physicsBody.isKinematic=true;physicsBody.useGravity=false;
         Stationary = index % 6 == 0;
         Agent = gameObject.AddComponent<NavMeshAgent>();
         Agent.agentTypeID = nav.AgentType; Agent.radius = pet ? .4f : .35f; Agent.height = pet ? 1f : 1.85f;
@@ -125,6 +128,7 @@ public class MarketPedestrian : Interactable
     }
     private void FinishInitialize()
     {
+        reaction = gameObject.AddComponent<MarketReaction>();
         ResetForRound();
         transform.rotation = Quaternion.Euler(0, Random.Range(0, 360), 0);
     }
@@ -160,6 +164,7 @@ public class MarketPedestrian : Interactable
     }
     public void ResetForRound()
     {
+        GetComponent<MarketReaction>()?.ResetReaction();
         if (Agent != null && Agent.isOnNavMesh) { Agent.ResetPath(); Agent.Warp(home); }
         wait = Random.Range(1f, 7f); speechTimer = Random.Range(.5f, 8f);
         speechRemaining = 0f; line = personality % Calls.Length;
@@ -170,12 +175,14 @@ public class MarketPedestrian : Interactable
         bool active = PlayerController.GameplayActive;
         Agent.isStopped = !active;
         if (!active) return;
+        if (reaction != null && reaction.Fallen) { Agent.isStopped = true; return; }
+        if (CustomerControlled) return;
         speechTimer -= Time.deltaTime; speechRemaining -= Time.deltaTime;
         if (speechTimer <= 0f)
         {
             string[] calls = capybara ? CapybaraCalls : dog ? DogCalls : Calls;
-            speech = calls[line++ % calls.Length]; speechRemaining = 3.6f;
-            speechTimer = Random.Range(8f, 15f);
+            speech = calls[line++ % calls.Length]; speechRemaining = 4.2f;
+            speechTimer = Random.Range(5f, 10f);
         }
         if (Stationary || Agent.pathPending) return;
         if (Agent.hasPath && Agent.remainingDistance > Agent.stoppingDistance + .2f) return;

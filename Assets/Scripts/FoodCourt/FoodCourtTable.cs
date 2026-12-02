@@ -11,7 +11,8 @@ public class FoodCourtTable : Interactable
     private GameObject servedDish;
 
     [Tooltip("Segundos que el plato servido queda sobre la mesa antes de desaparecer")]
-    public float servedDishLifetime = 4f;
+    public float servedDishLifetime = 6f;
+    public bool CustomerBusy => GetComponent<MarketCustomer>() != null && GetComponent<MarketCustomer>().Busy;
 
     public override void Interact(PlayerController player)
     {
@@ -55,7 +56,7 @@ public class FoodCourtTable : Interactable
         servedDish = item;
         Collider body = GetComponent<Collider>();
         float top = body != null ? body.bounds.max.y : transform.position.y;
-        item.transform.SetParent(plateSlot);
+        item.transform.SetParent(null, true);
         item.transform.position = plateSlot != null ? plateSlot.position : new Vector3(transform.position.x, top + 0.02f, transform.position.z);
         Destroy(item, servedDishLifetime);
 

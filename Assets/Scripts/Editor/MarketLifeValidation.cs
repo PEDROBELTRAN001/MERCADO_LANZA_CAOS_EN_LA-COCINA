@@ -100,14 +100,14 @@ public static class MarketLifeValidation
     {
         yield return RealWait(5f);
         double readyBy = EditorApplication.timeSinceStartup + 35f;
-        while ((MarketLife.Instance == null || MarketLife.Instance.Pedestrians.Count < 36) && EditorApplication.timeSinceStartup < readyBy)
+        while ((MarketLife.Instance == null || MarketLife.Instance.Pedestrians.Count < 108) && EditorApplication.timeSinceStartup < readyBy)
             yield return null;
         var windows = UnityEngine.Object.FindAnyObjectByType<FloatingWindows>();
         windows.showIntro = false; typeof(FloatingWindows).GetMethod("Close", Private).Invoke(windows, null);
         yield return RealWait(.2f);
         var local = LocalMultiplayer.Instance; var market = MarketLife.Instance;
         Check(market != null && market.Layout != null && market.Layout.Indices.Count > 0, "El plano contiene pasillos conectados al jugador");
-        Check(market.Pedestrians.Count == 36, "Se crearon 36 caseros sin reconstruir la escena");
+        Check(market.Pedestrians.Count == 108, "Se crearon 108 caseros sin reconstruir la escena");
         Check(market.GetComponent<MarketMinimap>() != null && local.Worker.GetComponent<PlayerDirectionIndicator>() != null, "Minimapa e indicador de rumbo conectados");
         var game = GameManager.Instance; var orders = OrderSystem.Instance;
         orders.firstOrderDelay = 1000f; game.gameDuration = 5000f;

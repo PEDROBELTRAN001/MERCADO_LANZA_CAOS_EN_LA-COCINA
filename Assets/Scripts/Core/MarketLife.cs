@@ -8,7 +8,7 @@ public class MarketLife : MonoBehaviour
     public static MarketLife Instance { get; private set; }
     public const float CocaInterval = 20f, CascaditaInterval = 20f, PickupLifetime = 10f;
     public const int CopiesPerSpawn = 3;
-    [Range(0, 80)] public int pedestrianCount = 36;
+    [Range(0, 180)] public int pedestrianCount = 108;
     public MarketLayout Layout { get; private set; }
     public PlayerController Worker => LocalMultiplayer.Instance != null ? LocalMultiplayer.Instance.Worker : null;
     public List<MarketPedestrian> Pedestrians { get; } = new List<MarketPedestrian>();
@@ -56,8 +56,9 @@ public class MarketLife : MonoBehaviour
                 var pedestrian = root.AddComponent<MarketPedestrian>();
                 pedestrian.Initialize(this, navigation, i);
                 Pedestrians.Add(pedestrian);
+                spawnFailures = 0;
             }
-            else { i--; if (++spawnFailures > 80) break; }
+            else { i--; if (++spawnFailures > 600) break; }
             yield return null;
         }
     }
@@ -77,7 +78,7 @@ public class MarketLife : MonoBehaviour
     {
         if (Worker != null && Vector3.Distance(point, Worker.transform.position) < 2f) return false;
         foreach (var actor in Pedestrians)
-            if (actor != null && Vector3.Distance(point, actor.transform.position) < 2f) return false;
+            if (actor != null && Vector3.Distance(point, actor.transform.position) < 1.15f) return false;
         return true;
     }
     private void Update()
@@ -165,6 +166,7 @@ public class MarketLife : MonoBehaviour
         foreach (var pickup in cascadiPickups) if (pickup != null) pickup.Consume();
         cocaPickups.Clear(); cascadiPickups.Clear();
         Worker?.ResetMarketBoosts();
+        foreach(var player in FindObjectsByType<PlayerController>())player.GetComponent<MarketReaction>()?.ResetReaction();
         foreach (var actor in Pedestrians) if (actor != null) actor.ResetForRound();
     }
     private void OnDestroy()

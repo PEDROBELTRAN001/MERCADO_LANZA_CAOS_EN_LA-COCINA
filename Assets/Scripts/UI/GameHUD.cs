@@ -196,6 +196,7 @@ public class GameHUD : MonoBehaviour
 
     private void DrawOrderCard(Order order, Rect r)
     {
+        MarketDrawing.Fill(new Rect(r.x, r.y - Scale(5), r.width, Scale(5)), MarketMissionGuide.ColorFor(order));
         bool urgent = order.timeRemaining <= urgentSeconds;
         if (urgent)
         {

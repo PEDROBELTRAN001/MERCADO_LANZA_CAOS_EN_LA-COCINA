@@ -12,7 +12,7 @@ public class PlayerController : MonoBehaviour
     private static int nextIdentity;private int identity;
     public int InvestigationId=>identity;
     public bool IsDetained {get;private set;}
-    public bool IsStunned=>false;
+    public bool IsStunned=>GetComponent<MarketReaction>() != null && GetComponent<MarketReaction>().Fallen;
     public GameObject HeldItem=>Hand.childCount>0?Hand.GetChild(0).gameObject:null;
     private Renderer[] hidden;private Collider[] disabled;private bool previousKinematic;
     private void Awake(){identity=++nextIdentity;}
@@ -171,7 +171,7 @@ public class PlayerController : MonoBehaviour
 
         // 2. Aplicar velocidad física recta
         if(IsDetained || rb.isKinematic)return;
-        Vector3 velocity = GameplayActive ? moveDirection * moveSpeed * CocaSpeedMultiplier * (SprintHeld ? sprintMultiplier : 1f) : Vector3.zero;
+        Vector3 velocity = GameplayActive && !IsStunned ? moveDirection * moveSpeed * CocaSpeedMultiplier * (SprintHeld ? sprintMultiplier : 1f) : Vector3.zero;
         velocity.y = rb.linearVelocity.y; // Mantener la gravedad
         rb.linearVelocity = velocity;
     }
@@ -211,6 +211,7 @@ public class PlayerController : MonoBehaviour
 
     private void TryInteract()
     {
+        if (IsStunned) return;
         if (currentInteractable != null)
         {
             currentInteractable.Interact(this);

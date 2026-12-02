@@ -61,6 +61,8 @@ public class OrderSystem : MonoBehaviour
         }
 
         tables = FindObjectsByType<FoodCourtTable>();
+        foreach (var table in tables) if (table.GetComponent<MarketCustomer>() == null) table.gameObject.AddComponent<MarketCustomer>();
+        if (GetComponent<MarketMissionGuide>() == null) gameObject.AddComponent<MarketMissionGuide>();
 
         // El ciclo de pedidos arranca cada vez que empieza (o se reinicia) una partida
         if (GameManager.Instance != null)
@@ -229,7 +231,7 @@ public class OrderSystem : MonoBehaviour
     {
         foreach (FoodCourtTable table in tables)
         {
-            if (!table.hasOrder)
+            if (!table.hasOrder && !table.CustomerBusy)
             {
                 return table;
             }

@@ -47,6 +47,9 @@ public class AssemblyStation : Interactable
 
     // La mesa de armado de la cocina (la usan las tarjetas de pedido del HUD)
     public static AssemblyStation Instance { get; private set; }
+    public bool HasPlate() => plate != null;
+    public bool HasReadyDish() => readyDish != null;
+    public bool HasIngredient(Ingredient.IngredientType type) => plate != null && plate.Contains(type);
     public bool TrySaltReadyDish()
     {
         return readyDish != null && readyDish.TryGetComponent(out DishItem dish) && dish.TrySalt();
